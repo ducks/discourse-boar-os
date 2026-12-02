@@ -1,3 +1,23 @@
 en:
   theme_metadata:
-    description: "A desktop OS look: a wallpaper, a menu bar header, desktop-icon sidebar links and content in windows."
+    description: "A desktop OS look: a wallpaper, desktop icons, content in windows you can close and maximize, and a taskbar with a start menu."
+  window:
+    maximize: "Maximize"
+    close: "Close"
+  taskbar:
+    start: "Start"
+    chat: "Chat"
+    search: "Search"
+    notifications: "Notifications"
+    profile: "Profile"
+    activity: "Activity"
+    messages: "Messages"
+    bookmarks: "Bookmarks"
+    drafts: "Drafts"
+    preferences: "Preferences"
+    admin: "Admin"
+    about: "About"
+    faq: "FAQ"
+    log_in: "Log in"
+    log_out: "Log out"
+    sign_up: "Sign up"

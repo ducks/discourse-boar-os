@@ -39,5 +39,32 @@
       "love": "F06292"
     }
   },
-  "modifiers": {}
+  "modifiers": {
+    "svg_icons": [
+      "fab-discourse",
+      "xmark",
+      "far-square",
+      "window-maximize",
+      "bell",
+      "magnifying-glass",
+      "user",
+      "bars-staggered",
+      "envelope",
+      "bookmark",
+      "pencil",
+      "gear",
+      "wrench",
+      "circle-info",
+      "circle-question",
+      "right-from-bracket",
+      "right-to-bracket",
+      "user-plus",
+      "folder",
+      "folder-open",
+      "house",
+      "layer-group",
+      "certificate",
+      "users"
+    ]
+  }
 }
