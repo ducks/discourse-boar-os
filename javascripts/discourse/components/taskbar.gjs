@@ -124,22 +124,28 @@ export default class Taskbar extends Component {
     this.boarDesktop.toggleMain();
   }
 
+  // Like a taskbar: clicking an open chat window closes it.
   @action
   openChat() {
     const chat = this.chatStateManager;
+    if (chat.isDrawerActive) {
+      chat.didCloseDrawer();
+      const chatService = getOwner(this).lookup("service:chat");
+      if (chatService) {
+        chatService.activeChannel = null;
+      }
+      return;
+    }
+
     if (chat.isDrawerPreferred) {
       chat.prefersDrawer();
     }
 
-    let url;
-    if (chat.isFullPageActive) {
-      url = chat.lastKnownAppURL || "/";
-    } else if (chat.isDrawerActive) {
-      url = "/chat";
-    } else {
-      url = chat.lastKnownChatURL || "/chat";
-    }
-    this.router.transitionTo(url);
+    this.router.transitionTo(
+      chat.isFullPageActive
+        ? chat.lastKnownAppURL || "/"
+        : chat.lastKnownChatURL || "/chat"
+    );
   }
 
   @action

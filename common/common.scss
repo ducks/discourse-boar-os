@@ -806,12 +806,69 @@ mark,
     }
   }
 
-  // Chat drawer as its own window
+  // Tiling: an open chat takes a full-height column on the right and the
+  // main window shrinks to share the screen with it. Collapsed, it sits
+  // above the taskbar as a title bar.
+  :root {
+    --boar-chat-width: clamp(22rem, 30vw, 30rem);
+    --boar-tile-gap: 1rem;
+    --boar-right-inset: 1.5rem;
+  }
+
+  :root:has(.boar-desktop__column.--right) {
+    --boar-right-inset: var(--boar-icon-column);
+  }
+
+  body.boar-main-maximized {
+    --boar-right-inset: 0.75rem;
+  }
+
+  body.chat-drawer-active.chat-drawer-expanded {
+    #main-outlet,
+    #main-outlet-wrapper:not(:has(.boar-desktop__column.--right))
+      #main-outlet {
+      margin-right: calc(
+        var(--boar-right-inset) + var(--boar-chat-width) +
+          var(--boar-tile-gap)
+      );
+    }
+
+    .chat-drawer-outlet-container,
+    .chat-drawer-outlet-container.above-composer {
+      inset: 1.5rem var(--boar-right-inset)
+        calc(var(--boar-taskbar-height) + 1.5rem) auto;
+      width: var(--boar-chat-width);
+      max-height: none;
+      padding-bottom: 0;
+    }
+
+    .chat-drawer {
+      width: 100% !important; // beats the drawer's inline saved size
+      height: 100% !important;
+      max-width: none;
+      min-height: 0 !important;
+      border-radius: var(--boar-window-radius);
+    }
+
+    .chat-drawer-container {
+      height: 100%;
+    }
+  }
+
+  .chat-drawer-outlet-container {
+    right: var(--boar-right-inset);
+  }
+
   .chat-drawer {
     border: 1px solid var(--boar-window-edge);
     border-radius: var(--boar-window-radius) var(--boar-window-radius) 0 0;
     box-shadow: var(--boar-window-shadow);
     overflow: hidden;
+  }
+
+  // Tiles are sized by the layout, not dragged.
+  .chat-drawer-resizer {
+    display: none;
   }
 }
 

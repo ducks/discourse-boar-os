@@ -11,7 +11,9 @@ A Discourse theme that makes the forum look like a desktop OS:
 - desktop icons instead of the sidebar: configurable links on the left, top-level
   categories as colored folders on the right
 - the main content as a window you can close (back to the desktop) and maximize,
-  titled with the current page; modals, the composer and the chat drawer as windows
+  titled with the current page; modals and the composer as windows
+- tiling windows: open chat from the taskbar and it takes a full-height column
+  beside the main window, which shrinks to make room; click Chat again to close it
 - chunky buttons with a pressed-in bottom edge
 
 Ships BoarOS Light and BoarOS Dark palettes. In dark mode the built-in wallpapers turn to night and uploads are dimmed.
