@@ -59,6 +59,93 @@ html {
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+  } @else if $wallpaper_style == "hills" {
+    // Rolling hills under a big sky, drawn with gradients. Night in dark
+    // mode.
+    background-image:
+      radial-gradient(
+        ellipse 14% 5% at 22% 20%,
+        light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06)),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 9% 4% at 28% 17%,
+        light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.05)),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 18% 5% at 74% 12%,
+        light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.05)),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 1.5% 2.5% at 82% 18%,
+        light-dark(transparent, #f4f1dc) 0 90%,
+        transparent 100%
+      ),
+      radial-gradient(
+        ellipse 75% 42% at 18% 104%,
+        light-dark(#3f8f23, #12280d) 0 69.5%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 95% 46% at 92% 108%,
+        light-dark(#5aa82f, #1a3514) 0 69.5%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 120% 40% at 50% 112%,
+        light-dark(#7cc04a, #21401a) 0 69.5%,
+        transparent 70%
+      ),
+      linear-gradient(
+        light-dark(#1f63d6, #050b1d),
+        light-dark(#5b9cf0, #0f1f42) 45%,
+        light-dark(#b9d9fb, #1e3361) 75%
+      );
+    background-attachment: fixed;
+  } @else if $wallpaper_style == "cannon_beach" {
+    // Haystack Rock at sunset: the rock and the Needles as a silhouette on
+    // the sea line. A moonlit night in dark mode.
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cpath fill='%231c1614' d='M0 200C18 192 34 150 62 104C84 66 110 34 150 22C186 12 214 22 238 52C262 82 276 128 300 168C312 186 326 196 346 200Z'/%3E%3Cpath fill='%231c1614' d='M318 200L324 168L331 154L338 170L342 200ZM350 200L355 180L361 172L366 184L369 200Z'/%3E%3C/svg%3E"),
+      linear-gradient(
+        to top,
+        light-dark(#2b4f6e, #050b14) 0,
+        light-dark(#4f7a96, #0c1a2b) 24vh,
+        transparent 24vh
+      ),
+      linear-gradient(
+        to top,
+        light-dark(rgb(255 214 150 / 0.55), rgb(220 230 255 / 0.18)) 0,
+        transparent 2px
+      ),
+      radial-gradient(
+        circle at 72% calc(100% - 24vh),
+        light-dark(#fff3c4, #f2f0e6) 0 3.5vh,
+        light-dark(rgb(255 190 110 / 0.6), rgb(200 210 255 / 0.12)) 3.6vh,
+        transparent 22vh
+      ),
+      linear-gradient(
+        light-dark(#3b2f73, #02040c),
+        light-dark(#c0507a, #0a1430) 45%,
+        light-dark(#f59a5a, #1b2a4d) 80%,
+        light-dark(#ffd08a, #24365c)
+      );
+    background-size:
+      auto 34vh,
+      auto,
+      100% calc(100% - 24vh),
+      auto,
+      auto;
+    background-position:
+      left 18% bottom 23.5vh,
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
   } @else {
     // Soft blades and patches of light, so the green isn't flat.
     background-image:
@@ -184,10 +271,6 @@ mark,
   #main-outlet {
     @include boar-window;
     padding: var(--boar-titlebar-height) 1.5rem 1.5rem;
-
-    &::before {
-      @include boar-window-controls;
-    }
   }
 
   .d-modal__container {
@@ -333,6 +416,264 @@ mark,
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// Taskbar, window controls and window states. Desktop widths only; phones
+// keep the standard header.
+.boar-taskbar,
+.boar-window-bar {
+  display: none;
+}
+
+@include viewport.from(md) {
+  :root {
+    --boar-taskbar-height: 3rem;
+  }
+
+  .d-header-wrap {
+    display: none;
+  }
+
+  body {
+    padding-bottom: var(--boar-taskbar-height);
+  }
+
+  .boar-desktop__column {
+    top: 1rem;
+    bottom: calc(var(--boar-taskbar-height) + 1rem);
+  }
+
+  #reply-control,
+  .chat-drawer-outlet-container {
+    bottom: var(--boar-taskbar-height);
+  }
+
+  .boar-taskbar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: var(--boar-taskbar-height);
+    padding-inline: 0.5rem;
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--header_background) 96%, transparent);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--boar-window-edge);
+    color: var(--header_primary);
+  }
+
+  .boar-taskbar .boar-taskbar__start {
+    height: 2.25rem;
+    width: 2.75rem;
+    border-radius: 8px;
+    font-size: var(--font-up-3);
+
+    .d-icon {
+      color: var(--header_primary);
+    }
+
+    &:hover,
+    &.-expanded {
+      background: var(--boar-card);
+    }
+  }
+
+  .boar-taskbar__windows {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 0.25rem;
+    min-width: 0;
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--boar-window-edge);
+  }
+
+  .boar-taskbar .boar-taskbar__window {
+    max-width: 14rem;
+    height: 2.25rem;
+    padding-inline: 0.75rem;
+    border-radius: 8px;
+    color: var(--header_primary);
+    font-weight: 500;
+
+    .d-button-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .d-icon {
+      color: var(--header_primary);
+      opacity: 0.7;
+    }
+
+    &:hover {
+      background: var(--boar-card);
+    }
+
+    &.--active {
+      background: var(--boar-card);
+      box-shadow: inset 0 -2px 0 var(--boar-accent);
+    }
+  }
+
+  .boar-taskbar__tray {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .boar-taskbar .boar-taskbar__tray-button {
+    position: relative;
+    height: 2.25rem;
+    width: 2.25rem;
+    border-radius: 8px;
+
+    .d-icon {
+      color: var(--header_primary);
+    }
+
+    &:hover {
+      background: var(--boar-card);
+    }
+  }
+
+  .boar-taskbar__badge {
+    position: absolute;
+    top: 0.1rem;
+    right: 0.1rem;
+    min-width: 1.1rem;
+    padding: 0 0.25rem;
+    border-radius: 1rem;
+    background: var(--danger);
+    color: #fff;
+    font-size: var(--font-down-3);
+    font-weight: 700;
+    line-height: 1.1rem;
+    text-align: center;
+  }
+
+  .boar-taskbar__clock {
+    padding-inline: 0.5rem;
+    font-size: var(--font-down-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .boar-start-menu {
+    min-width: 15rem;
+    padding: 0.5rem;
+  }
+
+  .boar-start-menu__user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem 0.75rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid var(--primary-low);
+    font-weight: 600;
+
+    img {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  .boar-start-menu .boar-start-menu__link {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    border-radius: 6px;
+  }
+
+  .boar-notifications-window {
+    display: flex;
+    width: 26rem;
+    height: min(36rem, calc(100dvh - var(--boar-taskbar-height) - 2rem));
+
+    .user-menu.menu-panel.drop-down {
+      position: static;
+      max-height: 100%;
+      width: 100%;
+      box-shadow: none;
+      border: none;
+      animation: none;
+    }
+  }
+
+  // Real window controls on the main window
+  .boar-window-bar {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    height: var(--boar-titlebar-height);
+    padding-inline: 1rem 0.5rem;
+    border-bottom: 1px solid var(--boar-window-edge);
+  }
+
+  .boar-window-bar__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--font-down-1);
+    font-weight: 600;
+    color: var(--primary-medium);
+    text-align: center;
+  }
+
+  .boar-window-bar__controls {
+    display: flex;
+    gap: 0.125rem;
+  }
+
+  .boar-window-bar .boar-window-bar__button {
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+
+    .d-icon {
+      color: var(--primary-medium);
+    }
+
+    &.--close:hover {
+      background: var(--danger);
+
+      .d-icon {
+        color: #fff;
+      }
+    }
+  }
+
+  #main-outlet {
+    padding-top: calc(var(--boar-titlebar-height) + 1rem);
+  }
+
+  body.boar-main-closed #main-outlet {
+    display: none;
+  }
+
+  body.boar-main-maximized {
+    .boar-desktop {
+      display: none;
+    }
+
+    #main-outlet,
+    #main-outlet-wrapper:not(:has(.boar-desktop__column.--right))
+      #main-outlet {
+      margin-inline: 0.75rem;
+    }
+  }
+
+  // Chat drawer as its own window
+  .chat-drawer {
+    border: 1px solid var(--boar-window-edge);
+    border-radius: var(--boar-window-radius) var(--boar-window-radius) 0 0;
+    box-shadow: var(--boar-window-shadow);
     overflow: hidden;
   }
 }

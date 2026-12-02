@@ -1,11 +1,19 @@
+wallpaper_style:
+  type: enum
+  default: hills
+  choices:
+    - hills
+    - cannon_beach
+    - grass
+  description: "Built-in wallpaper: rolling hills under a blue sky, Haystack Rock at Cannon Beach, or plain grass. An uploaded wallpaper overrides it."
 wallpaper:
   type: upload
   default: ""
-  description: "Desktop wallpaper image. Leave empty for the built-in grass-green pattern."
+  description: "Desktop wallpaper image. Overrides the built-in wallpaper style."
 wallpaper_color:
   type: string
   default: "#8db35a"
-  description: "Desktop color, shown behind the wallpaper or on its own."
+  description: "Desktop color for the grass wallpaper and behind uploaded images."
 desktop_icons:
   type: objects
   description: "Icons on the left of the desktop. Shown instead of the sidebar from tablet width up."
