@@ -1,0 +1,43 @@
+{
+  "name": "BoarOS",
+  "component": false,
+  "authors": "Jake Goldsborough",
+  "about_url": null,
+  "license_url": null,
+  "theme_version": "2026.12.2",
+  "minimum_discourse_version": "2026.10.0-latest",
+  "assets": {
+    "ibm-plex-sans": "assets/ibm-plex-sans-latin-wght-normal.woff2"
+  },
+  "color_schemes": {
+    "BoarOS Light": {
+      "primary": "23251D",
+      "secondary": "EEEFE9",
+      "tertiary": "2F5BEA",
+      "quaternary": "D98C0B",
+      "header_background": "E5E7E0",
+      "header_primary": "23251D",
+      "highlight": "F7D25C",
+      "selected": "E0E2D6",
+      "hover": "E5E7E0",
+      "danger": "D9363E",
+      "success": "3E9B4F",
+      "love": "E4467F"
+    },
+    "BoarOS Dark": {
+      "primary": "EEEFE9",
+      "secondary": "25262B",
+      "tertiary": "7FA1FF",
+      "quaternary": "F1A82C",
+      "header_background": "1E1F23",
+      "header_primary": "EEEFE9",
+      "highlight": "8A6A12",
+      "selected": "32343F",
+      "hover": "2D2E37",
+      "danger": "FF6B6B",
+      "success": "5CC46E",
+      "love": "F06292"
+    }
+  },
+  "modifiers": {}
+}

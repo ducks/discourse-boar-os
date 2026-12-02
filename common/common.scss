@@ -1,0 +1,365 @@
+@use "lib/viewport";
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url($ibm-plex-sans) format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-family: "IBM Plex Sans", system-ui, sans-serif;
+  --heading-font-family: "IBM Plex Sans", system-ui, sans-serif;
+  --d-border-radius: 6px;
+
+  --boar-accent: #f1a82c;
+  --boar-accent-hover: #f5b84f;
+  --boar-accent-edge: #b6750c;
+  --boar-ink: #151515;
+  --boar-window-edge: rgb(0 0 0 / 0.14);
+  --boar-window-shadow: 0 18px 40px rgb(0 0 0 / 0.18),
+    0 2px 6px rgb(0 0 0 / 0.08);
+  --boar-window-radius: 14px;
+  --boar-titlebar-height: 2.25rem;
+  --boar-card: color-mix(in srgb, var(--secondary) 55%, white);
+  --boar-desktop-label: #fff;
+
+  --d-button-primary-bg-color: var(--boar-accent);
+  --d-button-primary-bg-color--hover: var(--boar-accent-hover);
+  --d-button-primary-text-color: var(--boar-ink);
+  --d-button-primary-text-color--hover: var(--boar-ink);
+  --d-button-primary-icon-color: var(--boar-ink);
+  --d-button-primary-icon-color--hover: var(--boar-ink);
+  --d-button-primary-border: 1px solid var(--boar-accent-edge);
+  --d-button-primary-border--hover: 1px solid var(--boar-accent-edge);
+
+  --d-button-default-bg-color: var(--boar-card);
+  --d-button-default-bg-color--hover: var(--secondary);
+  --d-button-default-border: 1px solid var(--primary-low-mid);
+  --d-button-default-border--hover: 1px solid var(--primary-medium);
+}
+
+// The desktop: everything sits on the wallpaper, so the page itself is
+// transparent and only windows get a surface color.
+html {
+  // Dusk in dark mode: the same wallpaper, dimmed.
+  background-color: light-dark(
+    #{$wallpaper_color},
+    color-mix(in srgb, #{$wallpaper_color} 35%, #10120c)
+  );
+
+  @if $wallpaper != "" {
+    background-image:
+      linear-gradient(
+        light-dark(transparent, rgb(0 0 0 / 0.55)),
+        light-dark(transparent, rgb(0 0 0 / 0.55))
+      ),
+      url("#{$wallpaper}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  } @else {
+    // Soft blades and patches of light, so the green isn't flat.
+    background-image:
+      radial-gradient(
+        ellipse 40% 30% at 15% 20%,
+        rgb(255 255 255 / 0.12),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 35% 25% at 80% 70%,
+        rgb(0 0 0 / 0.08),
+        transparent 70%
+      ),
+      repeating-linear-gradient(
+        100deg,
+        rgb(0 0 0 / 0.025) 0 2px,
+        transparent 2px 9px
+      ),
+      repeating-linear-gradient(
+        80deg,
+        rgb(255 255 255 / 0.03) 0 1px,
+        transparent 1px 13px
+      );
+    background-attachment: fixed;
+  }
+}
+
+body {
+  background: transparent;
+}
+
+// An OS spans the whole screen: menu bar edge to edge, icons on the left.
+.d-header .wrap,
+body.has-sidebar-page .wrap {
+  max-width: unset;
+}
+
+#main-outlet-wrapper.wrap {
+  margin: 0;
+}
+
+// Menu bar
+.d-header {
+  background: color-mix(in srgb, var(--header_background) 88%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+  border-bottom: 1px solid var(--boar-window-edge);
+}
+
+// Chunky buttons with a darker bottom edge that press in.
+.btn-primary,
+.btn-default,
+.btn.btn-social {
+  border-radius: var(--d-border-radius);
+  font-weight: 600;
+  transition:
+    transform 0.05s ease,
+    box-shadow 0.05s ease;
+}
+
+.btn-primary {
+  box-shadow: 0 3px 0 var(--boar-accent-edge);
+
+  &:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--boar-accent-edge);
+  }
+}
+
+.btn-default {
+  box-shadow: 0 3px 0 var(--boar-accent);
+
+  &:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--boar-accent);
+  }
+}
+
+// Highlighter pen, as on the screenshot's marked-up phrases.
+mark,
+.search-highlight {
+  background: linear-gradient(
+    transparent 15%,
+    color-mix(in srgb, var(--highlight) 70%, transparent) 15% 90%,
+    transparent 90%
+  );
+  color: inherit;
+  padding: 0 0.15em;
+}
+
+// Window chrome: a title bar strip with decorative maximize and close
+// controls. Used for the main content, modals and the composer.
+@mixin boar-window {
+  position: relative;
+  background: var(--secondary);
+  border: 1px solid var(--boar-window-edge);
+  border-radius: var(--boar-window-radius);
+  box-shadow: var(--boar-window-shadow);
+}
+
+@mixin boar-window-controls {
+  content: "";
+  position: absolute;
+  top: calc((var(--boar-titlebar-height) - 12px) / 2);
+  right: 1rem;
+  width: 44px;
+  height: 12px;
+  pointer-events: none;
+  // A mask, so the icons take the palette's text color in light and dark.
+  background-color: var(--primary-medium);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Crect x='1.5' y='1.5' width='9' height='9' rx='1'/%3E%3C/svg%3E")
+      left center / 12px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M2 2l8 8M10 2l-8 8'/%3E%3C/svg%3E")
+      right center / 12px no-repeat;
+}
+
+@include viewport.from(md) {
+  #main-outlet-wrapper {
+    padding-block: 1.5rem;
+  }
+
+  #main-outlet {
+    @include boar-window;
+    padding: var(--boar-titlebar-height) 1.5rem 1.5rem;
+    margin-right: 1.5rem;
+
+    &::before {
+      @include boar-window-controls;
+    }
+  }
+
+  .d-modal__container {
+    @include boar-window;
+    padding-top: var(--boar-titlebar-height);
+
+    &::before {
+      @include boar-window-controls;
+    }
+  }
+
+  #reply-control {
+    border: 1px solid var(--boar-window-edge);
+    border-bottom: none;
+    border-radius: var(--boar-window-radius) var(--boar-window-radius) 0 0;
+    box-shadow: var(--boar-window-shadow);
+    overflow: hidden;
+  }
+}
+
+// Cards inside windows
+.topic-list,
+.topic-post .topic-body,
+.user-card,
+.group-card,
+.menu-panel {
+  --d-border-radius: 10px;
+}
+
+.topic-list .topic-list-item {
+  background: transparent;
+
+  &:hover {
+    background: var(--boar-card);
+  }
+}
+
+// Sidebar as desktop icons: icon over a centered label, white text with a
+// shadow so it reads on the wallpaper.
+@if $desktop_icon_sidebar {
+  @include viewport.from(md) {
+    :root {
+      --d-sidebar-width: 8rem;
+    }
+
+    .sidebar-wrapper {
+      --d-sidebar-background: transparent;
+      --d-sidebar-border-color: transparent;
+      --d-sidebar-footer-fade: transparent;
+      --d-sidebar-section-border-color: rgb(255 255 255 / 0.35);
+      --d-sidebar-header-color: var(--boar-desktop-label);
+      --d-sidebar-header-icon-color: var(--boar-desktop-label);
+      --d-sidebar-link-color: var(--boar-desktop-label);
+      --d-sidebar-link-badge-color: var(--boar-desktop-label);
+    }
+
+    .sidebar-wrapper,
+    .sidebar-container,
+    .sidebar-sections {
+      background: transparent;
+    }
+
+    .sidebar-section-header-wrapper {
+      justify-content: center;
+
+      .sidebar-section-header-text {
+        overflow: visible;
+        font-size: var(--font-down-2);
+        letter-spacing: 0.04em;
+      }
+    }
+
+    .sidebar-section-wrapper {
+      border-bottom-color: rgb(255 255 255 / 0.35);
+    }
+
+    .sidebar-section-header-wrapper .sidebar-section-header,
+    .sidebar-section-header-text,
+    .sidebar-section-header-caret,
+    .sidebar-section-header-button .d-icon {
+      color: var(--boar-desktop-label);
+      text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+    }
+
+    .sidebar-section-link-wrapper .sidebar-section-link {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      height: auto;
+      min-height: 4.75rem;
+      padding: 0.5rem 0.25rem;
+      margin: 0 0.25rem;
+      border-radius: 10px;
+      text-align: center;
+      color: var(--boar-desktop-label);
+      text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
+
+      .sidebar-section-link-prefix {
+        margin: 0;
+        width: 2.75rem;
+        height: 2.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: rgb(255 255 255 / 0.85);
+        box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+        font-size: var(--font-up-2);
+
+        .d-icon {
+          color: var(--boar-ink);
+        }
+      }
+
+      .sidebar-section-link-content-text {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: var(--font-down-1);
+        line-height: 1.2;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .sidebar-section-link-suffix {
+        position: absolute;
+        top: 0.35rem;
+        right: 1.4rem;
+      }
+
+      .sidebar-section-link-content-badge {
+        position: absolute;
+        top: 0.25rem;
+        right: 0.75rem;
+        background: var(--danger);
+        color: #fff;
+        text-shadow: none;
+        border-radius: 1em;
+        padding: 0 0.4em;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: rgb(255 255 255 / 0.18);
+      }
+
+      &.active,
+      &.sidebar-section-link--active {
+        background: rgb(255 255 255 / 0.28);
+        color: var(--boar-desktop-label);
+      }
+    }
+
+    .sidebar-section-link-wrapper {
+      position: relative;
+    }
+
+    .sidebar-footer-wrapper,
+    .sidebar-footer-wrapper .sidebar-footer-container {
+      background: transparent;
+      border: none;
+
+      &::before {
+        display: none;
+      }
+
+      .sidebar-footer-actions-button .d-icon {
+        color: var(--boar-desktop-label);
+      }
+    }
+  }
+}

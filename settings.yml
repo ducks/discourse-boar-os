@@ -1,0 +1,12 @@
+wallpaper:
+  type: upload
+  default: ""
+  description: "Desktop wallpaper image. Leave empty for the built-in grass-green pattern."
+wallpaper_color:
+  type: string
+  default: "#8db35a"
+  description: "Desktop color, shown behind the wallpaper or on its own."
+desktop_icon_sidebar:
+  type: bool
+  default: true
+  description: "Show sidebar links as labeled desktop icons instead of a list."
