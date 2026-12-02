@@ -184,7 +184,6 @@ mark,
   #main-outlet {
     @include boar-window;
     padding: var(--boar-titlebar-height) 1.5rem 1.5rem;
-    margin-right: 1.5rem;
 
     &::before {
       @include boar-window-controls;
@@ -226,140 +225,114 @@ mark,
   }
 }
 
-// Sidebar as desktop icons: icon over a centered label, white text with a
-// shadow so it reads on the wallpaper.
-@if $desktop_icon_sidebar {
-  @include viewport.from(md) {
-    :root {
-      --d-sidebar-width: 8rem;
+// Desktop icons replace the sidebar from tablet width up. Phones keep the
+// standard hamburger sidebar and never see the icons.
+.boar-desktop {
+  display: none;
+}
+
+@include viewport.from(md) {
+  :root {
+    --boar-icon-column: 7.5rem;
+  }
+
+  .sidebar-wrapper,
+  .header-sidebar-toggle {
+    display: none;
+  }
+
+  body.has-sidebar-page #main-outlet-wrapper,
+  #main-outlet-wrapper {
+    grid-template-columns: 0 minmax(0, 1fr);
+    gap: 0;
+  }
+
+  #main-outlet {
+    margin-inline: var(--boar-icon-column);
+  }
+
+  #main-outlet-wrapper:not(:has(.boar-desktop__column.--right)) #main-outlet {
+    margin-right: 1.5rem;
+  }
+
+  .boar-desktop {
+    display: contents;
+  }
+
+  .boar-desktop__column {
+    position: fixed;
+    top: calc(var(--header-offset, 4rem) + 1rem);
+    bottom: 1rem;
+    width: var(--boar-icon-column);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    overflow-y: auto;
+    scrollbar-width: none;
+
+    &.--left {
+      left: 0;
     }
 
-    .sidebar-wrapper {
-      --d-sidebar-background: transparent;
-      --d-sidebar-border-color: transparent;
-      --d-sidebar-footer-fade: transparent;
-      --d-sidebar-section-border-color: rgb(255 255 255 / 0.35);
-      --d-sidebar-header-color: var(--boar-desktop-label);
-      --d-sidebar-header-icon-color: var(--boar-desktop-label);
-      --d-sidebar-link-color: var(--boar-desktop-label);
-      --d-sidebar-link-badge-color: var(--boar-desktop-label);
+    &.--right {
+      right: 0;
     }
+  }
 
-    .sidebar-wrapper,
-    .sidebar-container,
-    .sidebar-sections {
-      background: transparent;
-    }
+  .boar-desktop .boar-desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.25rem;
+    margin-inline: 0.5rem;
+    border-radius: 10px;
+    text-align: center;
+    color: var(--boar-desktop-label);
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
 
-    .sidebar-section-header-wrapper {
-      justify-content: center;
-
-      .sidebar-section-header-text {
-        overflow: visible;
-        font-size: var(--font-down-2);
-        letter-spacing: 0.04em;
-      }
-    }
-
-    .sidebar-section-wrapper {
-      border-bottom-color: rgb(255 255 255 / 0.35);
-    }
-
-    .sidebar-section-header-wrapper .sidebar-section-header,
-    .sidebar-section-header-text,
-    .sidebar-section-header-caret,
-    .sidebar-section-header-button .d-icon {
+    &:hover,
+    &:focus-visible {
       color: var(--boar-desktop-label);
-      text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+      background: rgb(255 255 255 / 0.18);
     }
 
-    .sidebar-section-link-wrapper .sidebar-section-link {
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.35rem;
-      height: auto;
-      min-height: 4.75rem;
-      padding: 0.5rem 0.25rem;
-      margin: 0 0.25rem;
-      border-radius: 10px;
-      text-align: center;
-      color: var(--boar-desktop-label);
-      text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
-
-      .sidebar-section-link-prefix {
-        margin: 0;
-        width: 2.75rem;
-        height: 2.75rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        background: rgb(255 255 255 / 0.85);
-        box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
-        font-size: var(--font-up-2);
-
-        .d-icon {
-          color: var(--boar-ink);
-        }
-      }
-
-      .sidebar-section-link-content-text {
-        white-space: normal;
-        overflow-wrap: anywhere;
-        font-size: var(--font-down-1);
-        line-height: 1.2;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-
-      .sidebar-section-link-suffix {
-        position: absolute;
-        top: 0.35rem;
-        right: 1.4rem;
-      }
-
-      .sidebar-section-link-content-badge {
-        position: absolute;
-        top: 0.25rem;
-        right: 0.75rem;
-        background: var(--danger);
-        color: #fff;
-        text-shadow: none;
-        border-radius: 1em;
-        padding: 0 0.4em;
-      }
-
-      &:hover,
-      &:focus-visible {
-        background: rgb(255 255 255 / 0.18);
-      }
-
-      &.active,
-      &.sidebar-section-link--active {
-        background: rgb(255 255 255 / 0.28);
-        color: var(--boar-desktop-label);
-      }
+    &.--active {
+      background: rgb(255 255 255 / 0.28);
     }
 
-    .sidebar-section-link-wrapper {
-      position: relative;
+    &.--folder .boar-desktop-icon__tile .d-icon {
+      color: var(--boar-folder-color, var(--boar-accent));
+      filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.25));
     }
+  }
 
-    .sidebar-footer-wrapper,
-    .sidebar-footer-wrapper .sidebar-footer-container {
-      background: transparent;
-      border: none;
+  .boar-desktop-icon__tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.88);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+    font-size: var(--font-up-2);
 
-      &::before {
-        display: none;
-      }
-
-      .sidebar-footer-actions-button .d-icon {
-        color: var(--boar-desktop-label);
-      }
+    .d-icon {
+      color: var(--boar-ink);
     }
+  }
+
+  .boar-desktop-icon__label {
+    font-size: var(--font-down-1);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }

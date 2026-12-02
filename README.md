@@ -4,7 +4,8 @@ A Discourse theme that makes the forum look like a desktop OS:
 
 - a wallpaper (built-in grass green, or upload your own in the theme settings)
 - the header as a translucent menu bar
-- sidebar links as labeled desktop icons
+- desktop icons instead of the sidebar: configurable links on the left, top-level
+  categories as colored folders on the right
 - the main content, modals and composer as windows with title-bar controls
 - chunky buttons with a pressed-in bottom edge
 
@@ -14,10 +15,11 @@ Ships BoarOS Light and BoarOS Dark palettes. In dark mode the wallpaper dims to 
 
 - `wallpaper`: upload an image to use as the desktop.
 - `wallpaper_color`: the desktop color behind (or instead of) the wallpaper.
-- `desktop_icon_sidebar`: turn off to keep the standard sidebar list.
+- `desktop_icons`: the left-hand icons (label, icon, URL, logged-in only).
+- `category_icons`: how many top-level categories to show as folders; 0 hides them.
 
-The desktop chrome only applies from tablet width up; phones get the plain layout
-with the palette and buttons.
+The desktop only applies from tablet width up; phones keep the standard sidebar
+and get the palette and buttons.
 
 ## Font
 

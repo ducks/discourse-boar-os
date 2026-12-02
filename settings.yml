@@ -6,7 +6,58 @@ wallpaper_color:
   type: string
   default: "#8db35a"
   description: "Desktop color, shown behind the wallpaper or on its own."
-desktop_icon_sidebar:
-  type: bool
-  default: true
-  description: "Show sidebar links as labeled desktop icons instead of a list."
+desktop_icons:
+  type: objects
+  description: "Icons on the left of the desktop. Shown instead of the sidebar from tablet width up."
+  default:
+    - label: "Home"
+      icon: "house"
+      url: "/"
+    - label: "Latest"
+      icon: "layer-group"
+      url: "/latest"
+    - label: "Categories"
+      icon: "folder-open"
+      url: "/categories"
+    - label: "Search"
+      icon: "magnifying-glass"
+      url: "/search"
+    - label: "Messages"
+      icon: "envelope"
+      url: "/my/messages"
+      logged_in_only: true
+    - label: "Bookmarks"
+      icon: "bookmark"
+      url: "/my/activity/bookmarks"
+      logged_in_only: true
+    - label: "Badges"
+      icon: "certificate"
+      url: "/badges"
+    - label: "Users"
+      icon: "users"
+      url: "/u"
+    - label: "About"
+      icon: "circle-info"
+      url: "/about"
+  schema:
+    name: icon
+    identifier: label
+    properties:
+      label:
+        type: string
+        required: true
+      icon:
+        type: icon
+        required: true
+      url:
+        type: string
+        required: true
+      logged_in_only:
+        type: boolean
+        default: false
+category_icons:
+  type: integer
+  default: 8
+  min: 0
+  max: 20
+  description: "How many top-level categories to show as folders on the right of the desktop. 0 hides them."
