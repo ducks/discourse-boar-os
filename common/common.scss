@@ -677,3 +677,9 @@ mark,
     overflow: hidden;
   }
 }
+
+// The taskbar sits where the badge would, and the start menu already
+// carries the Discourse logo.
+.powered-by-discourse {
+  display: none;
+}
