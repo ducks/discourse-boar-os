@@ -2,6 +2,7 @@ en:
   theme_metadata:
     description: "A desktop OS look: a wallpaper, desktop icons, content in windows you can close and maximize, and a taskbar with a start menu."
   window:
+    minimize: "Minimize"
     maximize: "Maximize"
     close: "Close"
   taskbar:

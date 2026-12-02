@@ -1,11 +1,20 @@
+desktop_style:
+  type: enum
+  default: macos
+  choices:
+    - macos
+    - windows
+  description: "macOS: traffic-light window controls on the left, frosted glass, the system font. Windows: minimize, maximize and close on the right, a solid taskbar, IBM Plex Sans."
 wallpaper_style:
   type: enum
-  default: hills
+  default: auto
   choices:
+    - auto
+    - aurora
     - hills
     - cannon_beach
     - grass
-  description: "Built-in wallpaper: rolling hills under a blue sky, Haystack Rock at Cannon Beach, or plain grass. An uploaded wallpaper overrides it."
+  description: "Built-in wallpaper. auto picks aurora for macOS and hills for Windows. Otherwise: soft macOS-style color fields, rolling hills under a blue sky, Haystack Rock at Cannon Beach, or plain grass. An uploaded wallpaper overrides it."
 wallpaper:
   type: upload
   default: ""

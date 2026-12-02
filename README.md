@@ -2,7 +2,9 @@
 
 A Discourse theme that makes the forum look like a desktop OS:
 
-- a wallpaper: rolling hills, Haystack Rock at Cannon Beach, plain grass, or your own upload
+- a macOS or Windows feel, switchable in the theme settings
+- a wallpaper: macOS-style color fields, rolling hills, Haystack Rock at Cannon
+  Beach, plain grass, or your own upload
 - a taskbar instead of the header: a start menu behind the Discourse logo (profile,
   messages, preferences, admin, log out), a button per open window, search,
   notifications and a clock
@@ -16,7 +18,11 @@ Ships BoarOS Light and BoarOS Dark palettes. In dark mode the built-in wallpaper
 
 ## Settings
 
-- `wallpaper_style`: `hills`, `cannon_beach` or `grass`.
+- `desktop_style`: `macos` (traffic lights on the left, centered titles, frosted
+  glass, system font) or `windows` (minimize, maximize and close on the right,
+  solid taskbar, IBM Plex Sans).
+- `wallpaper_style`: `auto` (aurora for macOS, hills for Windows), `aurora`,
+  `hills`, `cannon_beach` or `grass`.
 - `wallpaper`: upload an image to use as the desktop instead.
 - `wallpaper_color`: the desktop color behind (or instead of) the wallpaper.
 - `desktop_icons`: the left-hand icons (label, icon, URL, logged-in only).

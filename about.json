@@ -64,7 +64,9 @@
       "house",
       "layer-group",
       "certificate",
-      "users"
+      "users",
+      "minus",
+      "up-right-and-down-left-from-center"
     ]
   }
 }
